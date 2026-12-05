@@ -1,0 +1,36 @@
+Software Engineering - TSIS #01 - Kaldybay Khanshaiym
+
+Public HTTPS URL:      [FILL: https://<subdomain>.free.nf/]
+Repository:            [FILL: GitHub URL]
+Final commit:          [FILL: output of  git rev-parse --short HEAD]
+Release tag:           v1.0  (archive: release/htdocs-v1.0.zip)
+Launch date:           [FILL]
+Vibe-coding platform:  Bolt.new (free tier); coding/review agent: Claude Code (Claude Opus 5.5)
+
+Test credentials:      Not applicable - the site has no login.
+
+Pages:
+  /                Home: introduction, portrait, key numbers, 3D preview, sections
+  /education.html  KBTU, major, School-Gymnasium No. 90, 8 completed subjects
+  /projects.html   Projects, 7 AI labs, 3D modelling gallery, skills, certificates
+  /about.html      Hobbies + photos, achievements + award images, work, plans, ENTJ
+  /contact.html    Email, message form (mailto), privacy statement
+  /404.html        Shown for any missing URL (.htaccess)
+
+How to check quickly:
+  - Language: KZ / RU / EN buttons in the header of every page (on mobile: open the menu).
+  - Direct language links: /?lang=kk  /?lang=ru  /?lang=en
+  - Galleries: Projects -> click a 3D render; About -> click a photo
+    (arrow keys switch images, Esc closes, focus returns).
+  - Contact form: try an empty form (translated errors), then valid data
+    (opens your own email app; the site sends and stores nothing).
+  - Automated tests: npm test  (19 tests, Node 18+; not part of the hosted site)
+
+Known limitations:
+  - All page text is inserted by JavaScript; with JavaScript disabled only the
+    Kazakh title, description and a three-language notice are shown.
+  - Fonts are loaded from Google Fonts (disclosed in the privacy statement).
+  - The contact form needs an email app on the visitor's device (mailto:).
+  - InfinityFree free plan: possible browser "security check" page on first visit,
+    daily traffic limits, custom security headers may be ignored, no PHP mail.
+  - No Content-Security-Policy yet (planned together with self-hosted fonts).

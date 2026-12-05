@@ -1,0 +1,26 @@
+%% Use-case diagram (Mermaid flowchart notation). Render at https://mermaid.live or in GitHub.
+flowchart LR
+  visitor([Visitor<br/>teacher / classmate / recruiter])
+  owner([Site owner<br/>student])
+
+  subgraph site[Personal website — static, kk / ru / en]
+    uc1((UC-01 Read introduction<br/>on home page))
+    uc2((UC-02 Switch language<br/>KZ / RU / EN))
+    uc3((UC-03 Browse education<br/>and completed subjects))
+    uc4((UC-04 View projects,<br/>AI labs and skills))
+    uc5((UC-05 Open image<br/>in lightbox))
+    uc6((UC-06 Read hobbies,<br/>achievements, plans))
+    uc7((UC-07 Send message<br/>via own email app))
+    uc8((UC-08 Read privacy<br/>statement))
+    uc9((UC-09 Recover from<br/>missing page 404))
+    uc10((UC-10 Update content<br/>in js/i18n.js))
+    uc11((UC-11 Run tests<br/>npm test))
+    uc12((UC-12 Deploy to<br/>InfinityFree over HTTPS))
+  end
+
+  visitor --- uc1 & uc2 & uc3 & uc4 & uc6 & uc7 & uc8 & uc9
+  owner --- uc10 & uc11 & uc12
+  uc4 -. extends .-> uc5
+  uc6 -. extends .-> uc5
+  uc7 -. includes: validate fields .-> uc8
+  uc12 -. includes .-> uc11

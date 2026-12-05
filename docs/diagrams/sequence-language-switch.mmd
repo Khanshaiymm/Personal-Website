@@ -1,0 +1,28 @@
+%% Sequence diagram: loading a page and switching language (US-02).
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant H as InfinityFree (Apache, HTTPS)
+  participant M as js/main.js
+  participant D as js/i18n.js (window.I18N)
+  participant S as localStorage
+
+  V->>B: open https://<subdomain>/education.html
+  B->>H: GET /education.html
+  H-->>B: 200 HTML (lang="kk", static kk title)
+  B->>H: GET css/style.css, js/i18n.js, js/main.js
+  H-->>B: 200 static files
+  B->>M: DOMContentLoaded → init()
+  M->>M: detectLang(): ?lang= → saved → "kk"
+  M->>S: getItem("portfolio-lang")
+  S-->>M: "ru" (or null)
+  M->>D: read I18N["ru"]
+  M->>B: fill [data-i18n], alt, aria-label, placeholder,<br/>html lang, title, meta description
+  V->>B: click "EN" in header
+  B->>M: click on .lang-switch
+  M->>D: read I18N["en"]
+  M->>B: re-render same page in English, aria-pressed="true" on EN
+  M->>S: setItem("portfolio-lang", "en")
+  V->>B: click "Projects"
+  B->>H: GET /projects.html
+  Note over M,S: next page reads "en" from localStorage,<br/>so the visitor stays in English

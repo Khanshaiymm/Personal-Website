@@ -1,0 +1,42 @@
+%% Component diagram: static files and their dependencies.
+flowchart TB
+  subgraph pages[HTML pages — structure only, text via data-i18n keys]
+    index[index.html<br/>hero · intro · 3D preview · sections · CTA]
+    edu[education.html]
+    proj[projects.html<br/>projects · AI labs · 3D gallery · skills]
+    about[about.html<br/>hobbies · photos · achievements · plans · ENTJ]
+    contact[contact.html<br/>email · form · privacy]
+    nf[404.html]
+  end
+
+  subgraph scripts[JavaScript — vanilla ES5, no build step]
+    i18n[js/i18n.js<br/>content: I18N.kk / ru / en]
+    main[js/main.js<br/>applyLang · menu · animations · lightbox · form UI]
+    validate[js/validate.js<br/>validateField · buildMailto<br/>pure, unit-tested]
+  end
+
+  css[css/style.css<br/>custom properties · dark bands · responsive · reduced motion]
+  img[assets/img/<br/>portrait.webp · 3d/*.webp · life/*.webp · favicon.svg]
+  fonts[(Google Fonts — external<br/>Prata · Unbounded · Cormorant Garamond<br/>IBM Plex Mono · Inter)]
+  ht[.htaccess<br/>HTTPS redirect · 404 · UTF-8 · headers]
+  ls[(Browser localStorage<br/>portfolio-lang)]
+  mail[(Visitor's email app<br/>mailto:)]
+
+  subgraph tests[tests/ — Node built-in runner, not deployed]
+    t1[i18n.test.js T01–T06]
+    t2[pages.test.js T07–T15]
+    t3[validate.test.js T16–T19]
+  end
+
+  pages --> css & i18n & main
+  pages --> img
+  pages --> fonts
+  contact --> validate
+  main --> i18n
+  main -. lazy, contact page only .-> validate
+  main --> ls
+  main --> mail
+  ht -. serves .-> pages
+  t1 --> i18n
+  t2 --> pages
+  t3 --> validate

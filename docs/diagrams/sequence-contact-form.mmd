@@ -1,0 +1,25 @@
+%% Sequence diagram: sending a message from the contact form (US-05, AC-06, AC-07).
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser (contact.html)
+  participant M as js/main.js
+  participant C as js/validate.js
+  participant E as Visitor's email app
+
+  V->>B: type name, email, message
+  B->>M: blur / input events
+  M->>C: validateField(type, value)
+  C-->>M: true (valid) or false
+  M->>B: show translated error, aria-invalid="true"
+  V->>B: press "Send"
+  B->>M: submit (preventDefault)
+  M->>C: validateField × 3
+  alt any field invalid
+    M->>B: translated errors shown, nothing is sent
+  else all valid
+    M->>C: buildMailto(to, subject, name, email, message)
+    C-->>M: mailto: link, every value percent-encoded
+    M->>E: window.location.href = mailto link
+    M->>B: "message prepared" status, form reset
+    Note over B,E: the site itself sends and stores nothing
+  end
