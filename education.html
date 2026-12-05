@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="КБТУ, №90 мектеп-гимназия және оқыған пәндерім.">
+  <title>Білім — Kaldybay Khanshaiym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Prata&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="education">
+  <a class="skip-link" href="#main" data-i18n="common.skip"></a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html" data-i18n="common.name"></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" data-i18n-aria-label="common.menuOpen">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+      <nav class="main-nav" id="main-nav" data-i18n-aria-label="common.navLabel">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home"></a></li>
+          <li><a href="education.html" aria-current="page" data-i18n="nav.education"></a></li>
+          <li><a href="projects.html" data-i18n="nav.projects"></a></li>
+          <li><a href="about.html" data-i18n="nav.about"></a></li>
+          <li><a href="contact.html" data-i18n="nav.contact"></a></li>
+        </ul>
+        <div class="lang-switch" role="group" data-i18n-aria-label="common.langLabel">
+          <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <noscript><p class="noscript">Мазмұнды көрсету үшін JavaScript қосыңыз. · Включите JavaScript, чтобы увидеть содержимое. · Please enable JavaScript to see the content.</p></noscript>
+    <h1 class="fade-in" data-i18n="nav.education"></h1>
+
+    <section class="section fade-in" aria-labelledby="uni-title">
+      <p class="section-label" aria-hidden="true"><span class="num">01</span> — <span data-i18n="label.education">Education</span></p>
+      <h2 id="uni-title" class="section-title" data-i18n="edu.uniTitle"></h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3 data-i18n="edu.uniName"></h3>
+          <p class="muted" data-i18n="edu.uniFaculty"></p>
+          <p data-i18n="edu.uniMajor"></p>
+          <p class="muted" data-i18n="edu.uniYears"></p>
+        </div>
+        <div class="timeline-item">
+          <h3 data-i18n="edu.schoolName"></h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="section fade-in" aria-labelledby="subjects-title">
+      <p class="section-label" aria-hidden="true"><span class="num">02</span> — <span data-i18n="label.subjects">Subjects</span></p>
+      <h2 id="subjects-title" class="section-title" data-i18n="edu.subjectsTitle"></h2>
+      <ul class="card-list subjects">
+        <li class="card">
+          <h3 data-i18n="edu.subj1"></h3>
+          <p class="muted" data-i18n="edu.subj1desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj2"></h3>
+          <p class="muted" data-i18n="edu.subj2desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj3"></h3>
+          <p class="muted" data-i18n="edu.subj3desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj4"></h3>
+          <p class="muted" data-i18n="edu.subj4desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj5"></h3>
+          <p class="muted" data-i18n="edu.subj5desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj6"></h3>
+          <p class="muted" data-i18n="edu.subj6desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj7"></h3>
+          <p class="muted" data-i18n="edu.subj7desc"></p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="edu.subj8"></h3>
+          <p class="muted" data-i18n="edu.subj8desc"></p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-wide">
+      &copy; 2026 <span data-i18n="common.name"></span>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
