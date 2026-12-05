@@ -17,6 +17,8 @@ Prompts below are copied **exactly** as I typed them (with my typos; I wrote in 
 | 6 | Debugging + testing | Claude Code, Claude Opus 5.5 | 05.12.2026 | After the second (mixed) redesign: "Try again". | Found and fixed: hero word under the header, red circle covering buttons, mobile overlap, clipped section labels, long words overflowing; automated overflow check 54/54. | see evaluation | tests + browser |
 | 7 | Implementation (privacy) | Claude Code, Claude Opus 5.5 | 05.12.2026 | Add bowling to hobbies with this photo. | Bowling hobby + photo in 3 languages; other players' names on the score screens blurred. | see evaluation | tests + browser |
 | 8 | Documentation | Claude Code, Claude Opus 5.5 | 05.12.2026 | "Site is ready, do UML and everything needed" | UML (5 Mermaid diagrams), report, screenshots, this file, PDFs, release zip, Git commits | Report drafted by the agent incl. a reflection draft; personal parts (`[FILL]`) and the reflection are reviewed and edited by me | re-read every claim |
+| 9 | Deployment + testing | Claude Code, Claude Opus 5.5 | 06.12.2026 | "what now" after uploading the site to InfinityFree | Files moved from htdocs/htdocs to htdocs; public URL tested (pages, assets, 404, HTTPS, languages, widths, keyboard, form) | see evaluation | browser on the public URL + tests |
+| 10 | Refactoring (design) | Claude Code, Claude Opus 5.5 | 06.12.2026 | Make the word ПОРТФОЛИО on the home page smaller or remove it | Smaller hero word; space above the 404 heading; release zip rebuilt | see evaluation | browser on the public URL + tests |
 
 ## Exchange 0 — First version (Bolt.new)
 
@@ -267,6 +269,67 @@ https://dabdr.free.nf/?lang=kk&v=111  можешь брать какую то л
 Изменены [about.html](../project-bolt-sb1-by99l3hm%20(2)/project/about.html) и [js/i18n.js](../project-bolt-sb1-by99l3hm%20(2)/project/js/i18n.js), фото лежит в `assets/img/life/bowling.webp`.
 
 **My evaluation:** I did not notice the names on the screens myself — the agent did. I checked the blurred image before publishing.
+
+---
+
+## Exchange 9 — Deployment + testing (Claude Code, 06.12.2026)
+
+**Prompt (exact):**
+
+```
+щас что
+```
+
+**Response (complete final answer):**
+
+The site is live: **https://khanshaiymm.great-site.net**
+
+What I checked:
+- **HTTPS:** the site opens over a secure connection, and the browser was automatically redirected to it.
+- **Pages and files:** all 6 pages and all 46 linked files (CSS, JS, images) load, with no errors.
+- **404:** a non-existent nested address (`/some/missing/page`) shows a styled "Бет табылмады" page with code 404.
+- **Languages:** KZ and RU switch correctly. The About page in Russian shows the hobbies, bowling included.
+
+I only checked through the browser. Simple command-line requests get no answer, because InfinityFree only lets real browsers through.
+
+How it went: your folder upload landed in `htdocs/htdocs`. I moved its contents up one level into `htdocs`; nothing was deleted or overwritten.
+
+There are three leftover items in `htdocs`. I can't delete them, because the pane can't confirm the "Delete?" prompt. Delete them yourself in the File Manager in Edge:
+- **`htdocs-v1.0.zip`** — important: right now anyone can download it at `/htdocs-v1.0.zip`;
+- the empty **`htdocs`** folder;
+- the file **`files for your website should be uploaded here!`**.
+
+Shall I now fill in the URL and launch date in the report, the Google Doc and `04_Demo.txt`, then rebuild the PDFs and push to GitHub?
+
+**My evaluation:** My upload put the files into `htdocs/htdocs`; the agent found this, moved them to `htdocs` and then tested the public URL in the browser. It could not delete files on the host (the file manager asks for confirmation in a pop-up), so deleting the leftover zip and folder was left to me. It also reported honestly what it could not test (width 1920, Firefox, Safari).
+
+---
+
+## Exchange 10 — Refactoring (design) (Claude Code, 06.12.2026)
+
+**Prompt (exact):**
+
+```
+можно ли  щас у меншить слолвл портфолио на первой стнаице или убрать вообще это слово
+```
+
+**Response (complete final answer):**
+
+I made the word "ПОРТФОЛИО" smaller rather than removing it: on a computer it's now about 70px tall instead of 118px, and on a phone about 15% smaller. It still sits behind the photo, which is what the design is built around. If you'd rather drop it completely, tell me and I'll remove it.
+
+I also fixed the "Бет табылмады" heading on the 404 page, which was slightly cut off under the menu.
+
+I checked both pages in the browser at computer and phone widths, with no horizontal scrolling. The 19 tests pass. The change is pushed to GitHub (`b17e758`), so the GitHub Pages copy will update itself in a couple of minutes.
+
+**To update the main site, replace one file.** Only `style.css` changed.
+1. In the InfinityFree File Manager, open `htdocs` → `css`.
+2. Click **Upload** → **"Upload individual files"** and pick `Downloads\project-bolt-sb1-by99l3hm (2)\project\release\htdocs\css\style.css`.
+3. Agree to replace the old file.
+4. On the site, press **Ctrl+F5** so the browser doesn't show the old version.
+
+The final commit is now `b17e758` instead of `5fb894e`. Once you've uploaded the file, write "загрузила". I'll check the live site, then update the commit hash in the report, the Google Doc, `04_Demo.txt` and the PDFs.
+
+**My evaluation:** I chose to keep the word but smaller, because the photo overlaps it as part of the design. The agent also fixed the 404 heading that its own deployed test had shown slightly clipped. Only `style.css` changed, so I had to replace just one file on the host.
 
 ---
 

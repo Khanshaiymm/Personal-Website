@@ -2,8 +2,8 @@ Software Engineering - TSIS #01 - Kaldybay Khanshaiym
 
 Public HTTPS URL:      https://khanshaiymm.great-site.net/
 Repository:            https://github.com/Khanshaiymm/Personal-Website
-Final commit:          5fb894e (last commit that changed the site files; later commits are docs only)
-Release tag:           v1.0  (archive: release/htdocs-v1.0.zip)
+Final commit:          b17e758 (last commit that changed the site files; later commits are docs only)
+Release tag:           v1.1 (final; v1.0 = first upload) (archive: release/htdocs-v1.0.zip)
 Launch date:           06.12.2026
 Backup mirror:         https://khanshaiymm.github.io/Personal-Website/ (GitHub Pages, not the submitted URL)
 Vibe-coding platform:  Bolt.new (free tier); coding/review agent: Claude Code (Claude Opus 5.5)

@@ -2,7 +2,7 @@
 
 **Student:** Kaldybay Khanshaiym · **University:** KBTU, School of Information Technology and Engineering · **Major:** Information Systems
 **Vibe-coding platform:** Bolt.new (free tokens, no subscription) · **Coding / review agent:** Claude Code desktop app, model Claude Opus 5.5
-**Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** https://khanshaiymm.great-site.net · **Final commit (deployed site files):** `5fb894e` (release tag `v1.0`) · **Launch date:** 06.12.2026
+**Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** https://khanshaiymm.great-site.net · **Final commit (deployed site files):** `b17e758` (release tag `v1.1`) · **Launch date:** 06.12.2026
 
 
 ---
@@ -365,7 +365,7 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 | Authentication | Not implemented (no private content) — no fake login page |
 | Headers | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` (if `mod_headers` is enabled on the free plan) |
 | Graceful failure | 404 page; `<noscript>`; `localStorage` access wrapped in `try/catch`; validation module looked up lazily |
-| Backup | Git repository https://github.com/Khanshaiymm/Personal-Website, tag `v1.0`, release archive `release/htdocs-v1.0.zip` |
+| Backup | Git repository https://github.com/Khanshaiymm/Personal-Website, tags `v1.0` (first upload) and `v1.1` (final), release archive `release/htdocs-v1.0.zip` |
 
 ---
 
@@ -399,15 +399,15 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 2. Control panel → SSL/TLS → issue the free certificate; wait until it is active.
 3. Online File Manager (or FTP) → `htdocs/` → upload the contents of `release/htdocs-v1.0.zip` (`index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess`, `css/`, `js/`, `assets/`). Do **not** upload `docs/`, `tests/`, `package.json`, `.bolt/`.
 4. Open `https://<subdomain>/` and run manual tests M01–M11 on the public URL.
-5. The release is tagged in Git: `v1.0`.
+5. The release is tagged in Git: `v1.0` (first upload), `v1.1` (final version, smaller hero word and 404 spacing).
 
 ### 8.2 Launch evidence
 
 | Item | Value |
 |---|---|
 | Public URL | https://khanshaiymm.great-site.net |
-| Final commit | `5fb894e` — last commit that changed the site files; the uploaded files are byte-identical to the repository (checked 06.12.2026). Later commits change only `docs/`. |
-| Release tag / archive | `v1.0` / `release/htdocs-v1.0.zip` |
+| Final commit | `b17e758` — last commit that changed the site files; the uploaded files are byte-identical to the repository (checked 06.12.2026). Later commits change only `docs/`. |
+| Release tag / archive | `v1.1` (final; `v1.0` = first upload) / `release/htdocs-v1.0.zip` |
 | Launch date | 06.12.2026 |
 | Backup mirror | https://khanshaiymm.github.io/Personal-Website/ (GitHub Pages; not the submitted URL) |
 | Screenshots (deployed) | below |
