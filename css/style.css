@@ -1185,14 +1185,14 @@ a.btn:hover { color: var(--color-cream); }
   font-family: var(--font-display);
   font-weight: 900;
   text-transform: uppercase;
-  font-size: min(10.6vw, 7.4rem);
+  font-size: min(6.4vw, 4.4rem);
   line-height: 0.9;
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--color-cream);
   margin: 0;
 }
-.band-dark .hero-stage { margin-top: calc(-0.42 * min(10.6vw, 7.4rem)); }
+.band-dark .hero-stage { margin-top: calc(-0.42 * min(6.4vw, 4.4rem)); }
 .band-dark .hero-portrait { isolation: isolate; }
 .hero-portrait::before {
   content: "";
@@ -1339,7 +1339,7 @@ main > h1, main > .page-head h1 {
     column-gap: var(--space-2);
   }
   .hero-editorial.band-dark .hero-stage { display: contents; }
-  .hero-editorial.band-dark .hero-word { grid-area: word; font-size: 10vw; }
+  .hero-editorial.band-dark .hero-word { grid-area: word; font-size: 8.5vw; }
   .hero-editorial.band-dark .hero-portrait { grid-area: photo; margin-top: -4.2vw; }
   .hero-editorial.band-dark .hero-title { grid-area: title; }
   .hero-editorial.band-dark .hero-actions { grid-area: actions; margin-top: var(--space-4); }
@@ -1355,3 +1355,6 @@ main > h1, main > .page-head h1 {
 h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; }
 /* Breathing room under the sticky header on inner pages */
 main > h1:first-of-type { margin-top: var(--space-5); }
+
+/* 404 page: keep the heading clear of the fixed header */
+main > .section:first-of-type > h1:first-child { margin-top: var(--space-5); }
