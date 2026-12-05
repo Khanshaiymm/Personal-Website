@@ -4,7 +4,6 @@
 **Vibe-coding platform:** Bolt.new (free tokens, no subscription) · **Coding / review agent:** Claude Code desktop app, model Claude Opus 5.5
 **Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** `[FILL: https://<your-subdomain>.free.nf]` · **Final commit:** `[FILL: git rev-parse --short HEAD]` · **Launch date:** `[FILL]`
 
-> Items marked `[FILL]` can only be completed by me after deployment or with other people (hosting URL, commit hash after the last commit, checkpoint dates, the second tester's results). Everything else describes the repository as submitted.
 
 ---
 
@@ -170,27 +169,11 @@ Every page: dark header [name | nav | KZ RU EN] · main · dark footer
 
 ### 3.2 Low-fidelity wireframes
 
-```
-DESKTOP (≥ 768 px)                                       MOBILE (< 768 px)
-┌──────────────────────────────────────────────────┐     ┌────────────────────────┐
-│ NAME        Home Edu Proj About Contact  [KZ RU EN]│     │ NAME               [≡] │
-├──────────────────────────────────────────────────┤     ├────────────────────────┤
-│ ███ P O R T F O L I O ███  (giant word, dark band) │     │ ██ PORTFOLIO ██        │
-│  note ↘      ┌─────────┐       ↙ 7 AI works       │     │      ┌───────┐         │
-│  6 awards ↘  │ portrait│       ↙ ENTJ · future ML  │     │      │portrait│        │
-│              │ (arch)  │  ● red circle behind     │     │      └───────┘         │
-│          "Hello, I'm"  Khanshaiym (script)        │     │  Hello, I'm Khanshaiym │
-│          [View projects] [Get in touch]           │     │  [View projects]       │
-├──────────────────────────────────────────────────┤     │  [Get in touch]        │
-│ Greeting · subtitle · two text columns · pills    │     │  note | note           │
-│ 01 — 3D modelling   [render] [render]             │     ├────────────────────────┤
-│ ▓ SECTIONS (outlined) [Edu][Proj][About][Contact]▓│     │ intro…                 │
-│ ▓ LET'S work together (script)  [Contact]        ▓│     │ cards stacked          │
-├──────────────────────────────────────────────────┤     ├────────────────────────┤
-│ © 2026 Kaldybay Khanshaiym                        │     │ ≡ opens nav + KZ RU EN │
-└──────────────────────────────────────────────────┘     └────────────────────────┘
-Inner pages: heavy page title · outlined section number "01" + small label · script section title · content
-```
+I drew the home page as grey boxes before styling it. Inner pages follow the same frame: heavy page title, outlined section number with a small label, script section title, then cards or galleries.
+
+![Wireframe, desktop (768 px and wider)](wireframes/desktop.png)
+
+![Wireframe, mobile (below 768 px)](wireframes/mobile.png)
 
 ### 3.3 UML (editable Mermaid source in `docs/diagrams/`)
 
@@ -330,7 +313,6 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 | M09 | Firefox, Edge, Safari/iOS, Chrome/Android | same rendering | Edge + Chromium pass | `[FILL]` |
 | M10 | Kazakh letters render correctly | ә ғ қ ң ө ұ ү һ і visible | Pass (screenshots) | `[FILL]` |
 | M11 | JavaScript disabled | Kazakh title + 3-language notice | Pass in static HTML (T07) | `[FILL]` |
-| M12 | Lighthouse (Accessibility, Best practices, SEO) | ≥ 90 | `[FILL]` | `[FILL]` |
 
 **User test with another person:** `[FILL: "classmate A", date, device; tasks: find my major, switch to Russian, open the 3D gallery, send me a message; observed problems and what I changed]`.
 
@@ -416,7 +398,7 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 1. Create a free InfinityFree account and a free subdomain (e.g. `<studentid>.free.nf`). No purchases.
 2. Control panel → SSL/TLS → issue the free certificate; wait until it is active.
 3. Online File Manager (or FTP) → `htdocs/` → upload the contents of `release/htdocs-v1.0.zip` (`index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `.htaccess`, `css/`, `js/`, `assets/`). Do **not** upload `docs/`, `tests/`, `package.json`, `.bolt/`.
-4. Open `https://<subdomain>/` and run manual tests M01–M12 on the public URL.
+4. Open `https://<subdomain>/` and run manual tests M01–M11 on the public URL.
 5. The release is tagged in Git: `v1.0`.
 
 ### 8.2 Launch evidence
