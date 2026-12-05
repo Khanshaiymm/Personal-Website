@@ -2,7 +2,7 @@
 
 **Student:** Kaldybay Khanshaiym · **University:** KBTU, School of Information Technology and Engineering · **Major:** Information Systems
 **Vibe-coding platform:** Bolt.new (free tokens, no subscription) · **Coding / review agent:** Claude Code desktop app, model Claude Opus 5.5
-**Public URL:** `[FILL: https://<your-subdomain>.free.nf]` · **Final commit:** `[FILL: git rev-parse --short HEAD]` · **Launch date:** `[FILL]`
+**Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** `[FILL: https://<your-subdomain>.free.nf]` · **Final commit:** `[FILL: git rev-parse --short HEAD]` · **Launch date:** `[FILL]`
 
 > Items marked `[FILL]` can only be completed by me after deployment or with other people (hosting URL, commit hash after the last commit, checkpoint dates, the second tester's results). Everything else describes the repository as submitted.
 
@@ -383,7 +383,7 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 | Authentication | Not implemented (no private content) — no fake login page |
 | Headers | `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` (if `mod_headers` is enabled on the free plan) |
 | Graceful failure | 404 page; `<noscript>`; `localStorage` access wrapped in `try/catch`; validation module looked up lazily |
-| Backup | Git repository (`[FILL: GitHub URL]`), tag `v1.0`, release archive `release/htdocs-v1.0.zip` |
+| Backup | Git repository https://github.com/Khanshaiymm/Personal-Website, tag `v1.0`, release archive `release/htdocs-v1.0.zip` |
 
 ---
 

@@ -1,7 +1,7 @@
 Software Engineering - TSIS #01 - Kaldybay Khanshaiym
 
 Public HTTPS URL:      [FILL: https://<subdomain>.free.nf/]
-Repository:            [FILL: GitHub URL]
+Repository:            https://github.com/Khanshaiymm/Personal-Website
 Final commit:          [FILL: output of  git rev-parse --short HEAD]
 Release tag:           v1.0  (archive: release/htdocs-v1.0.zip)
 Launch date:           [FILL]
