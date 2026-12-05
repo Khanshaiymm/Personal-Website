@@ -2,7 +2,7 @@
 
 **Student:** Kaldybay Khanshaiym · **University:** KBTU, School of Information Technology and Engineering · **Major:** Information Systems
 **Vibe-coding platform:** Bolt.new (free tokens, no subscription) · **Coding / review agent:** Claude Code desktop app, model Claude Opus 5.5
-**Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** `[FILL: https://<your-subdomain>.free.nf]` · **Final commit:** `[FILL: git rev-parse --short HEAD]` · **Launch date:** `[FILL]`
+**Repository:** https://github.com/Khanshaiymm/Personal-Website · **Public URL:** https://khanshaiymm.great-site.net · **Final commit (deployed site files):** `5fb894e` (release tag `v1.0`) · **Launch date:** 06.12.2026
 
 
 ---
@@ -254,7 +254,7 @@ No npm packages are used by the site (`package.json` has no dependencies).
 - Complete kk / ru / en for content, navigation, buttons, form labels, placeholders, validation messages, alt text, aria-labels, titles and meta descriptions (tests T01–T06 prove key parity and no empty strings).
 - Switching is available in the header of every page (in the hamburger menu on mobile) and keeps the current page (FR-03); the choice persists (FR-04).
 - `<html lang>` is updated on switch; all files are UTF-8 (`<meta charset="UTF-8">`, `AddDefaultCharset UTF-8`).
-- Kazakh letters ә ғ қ ң ө ұ ү һ і render in every font used (all have the Cyrillic-ext subset) — see screenshots in 8.2 (local); on the deployed site: `[FILL: screenshot]`.
+- Kazakh letters ә ғ қ ң ө ұ ү һ і render in every font used (all have the Cyrillic-ext subset) — see screenshots in 8.2 (local); on the deployed site: see the deployed screenshots in 8.2.
 - **Translation review done by me:** RU hobbies were left in Kazakh → translated; RU achievements mixed English (`Letter of Gratitude`) → translated; Kazakh `оқимен айналысамын` → `оқимын`; section labels were English in every language → translated. Proper names of awards («Апта үздігі», «Елбасы — Табыстың жеті бағыты») stay in Kazakh with a translation in brackets. T04 fails if Kazakh-only letters appear in Russian text (except an explicit allow-list of proper names) or Cyrillic in English text.
 
 ---
@@ -302,17 +302,17 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 
 | ID | Test | Expected | Local | Deployed |
 |---|---|---|---|---|
-| M01 | Navigate all menu links from every page | correct page, `aria-current` moves | Pass | `[FILL]` |
-| M02 | Switch KZ→RU→EN on Projects, then open About | About in EN | Pass | `[FILL]` |
-| M03 | Open `/?lang=ru` | Russian | Pass | `[FILL]` |
-| M04 | 360 / 768 / 1280 / 1920 px | no overflow, hamburger < 768 | Pass (B03) | `[FILL]` |
-| M05 | Keyboard only: Tab → skip link, menu, lightbox ← → Esc | all operable, focus visible and returned | Pass (B05) | `[FILL]` |
-| M06 | Valid form submit | email app opens with subject/body | Pass (T19: link built correctly) | `[FILL]` |
-| M07 | `http://` URL | redirected to `https://` | n/a | `[FILL]` |
-| M08 | `/does-not-exist/deep/page` | styled 404 with working links | n/a (local server has no `.htaccess`) | `[FILL]` |
-| M09 | Firefox, Edge, Safari/iOS, Chrome/Android | same rendering | Edge + Chromium pass | `[FILL]` |
-| M10 | Kazakh letters render correctly | ә ғ қ ң ө ұ ү һ і visible | Pass (screenshots) | `[FILL]` |
-| M11 | JavaScript disabled | Kazakh title + 3-language notice | Pass in static HTML (T07) | `[FILL]` |
+| M01 | Navigate all menu links from every page | correct page, `aria-current` moves | Pass | Pass: every page has the same 5 links, `aria-current` on the right one |
+| M02 | Switch KZ→RU→EN on Projects, then open About | About in EN | Pass | Pass (`lang=en` after switching on Projects) |
+| M03 | Open `/?lang=ru` | Russian | Pass | Pass |
+| M04 | 360 / 768 / 1280 / 1920 px | no overflow, hamburger < 768 | Pass (B03) | Pass at 360, 768, 1280 (no horizontal scroll, hamburger at 360); 1920 not checked on host |
+| M05 | Keyboard only: Tab → skip link, menu, lightbox ← → Esc | all operable, focus visible and returned | Pass (B05) | Pass: Tab → skip link; Enter opens lightbox, focus on Close, → next photo, Esc closes, focus returns |
+| M06 | Valid form submit | email app opens with subject/body | Pass (T19: link built correctly) | Pass: empty form shows 3 Russian errors; valid form builds the `mailto:` link, shows the thank-you text and resets |
+| M07 | `http://` URL | redirected to `https://` | n/a | Pass: `http://…/education.html` opened as `https://…/education.html` |
+| M08 | `/does-not-exist/deep/page` | styled 404 with working links | n/a (local server has no `.htaccess`) | Pass: status 404, styled page, all links absolute (`/css/…`, `/index.html`) |
+| M09 | Firefox, Edge, Safari/iOS, Chrome/Android | same rendering | Edge + Chromium pass | Chromium pass; Firefox and Safari/iOS not tested on the host |
+| M10 | Kazakh letters render correctly | ә ғ қ ң ө ұ ү һ і visible | Pass (screenshots) | Pass (deployed screenshots) |
+| M11 | JavaScript disabled | Kazakh title + 3-language notice | Pass in static HTML (T07) | Pass: served HTML of all 5 pages contains the `<noscript>` notice |
 
 **User test with another person:** `[FILL: "classmate A", date, device; tasks: find my major, switch to Russian, open the 3D gallery, send me a message; observed problems and what I changed]`.
 
@@ -326,11 +326,11 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 | AC-04 | FR-05 | T03, B01 | Pass |
 | AC-05 | FR-06, NFR-03 | T11, B04, B05, M05 | Pass (local) |
 | AC-06 | FR-07 | T06, T16–T18, B02 | Pass |
-| AC-07 | FR-07, NFR-04 | T19, M06 | Pass (T19), `[FILL M06 deployed]` |
+| AC-07 | FR-07, NFR-04 | T19, M06 | Pass (T19, M06 deployed) |
 | AC-08 | FR-09, NFR-05 | T12, review of `privacyText` | Pass |
 | AC-09 | NFR-01 | B03, M04 | Pass |
 | AC-10 | NFR-03 | T08, T11, B05 | Pass |
-| AC-11 | FR-10 | T14, M08 | Pass (T14), `[FILL M08 deployed]` |
+| AC-11 | FR-10 | T14, M08 | Pass (T14, M08 deployed) |
 
 ### 6.5 Defects found and corrected
 
@@ -359,7 +359,7 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 
 | Area | Status |
 |---|---|
-| HTTPS | Free InfinityFree SSL `[FILL: issued date]`; `.htaccess` redirects HTTP → HTTPS |
+| HTTPS | Free InfinityFree SSL, active on 06.12.2026; `.htaccess` redirects HTTP → HTTPS |
 | Input validation | Client-side only, because no input reaches a server; values are only percent-encoded into a `mailto:` link (T19); text is inserted with `textContent`, never `innerHTML` |
 | Secrets | None needed; T13 scans sources; `.htaccess` denies `README.md`, `AGENTS.md`, `package.json` etc. if uploaded |
 | Authentication | Not implemented (no private content) — no fake login page |
@@ -405,12 +405,23 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 
 | Item | Value |
 |---|---|
-| Public URL | `[FILL]` |
-| Final commit | `[FILL]` |
+| Public URL | https://khanshaiymm.great-site.net |
+| Final commit | `5fb894e` — last commit that changed the site files; the uploaded files are byte-identical to the repository (checked 06.12.2026). Later commits change only `docs/`. |
 | Release tag / archive | `v1.0` / `release/htdocs-v1.0.zip` |
-| Launch date | `[FILL]` |
-| Screenshots (deployed) | `[FILL: home with padlock/HTTPS, 404 on host]` |
+| Launch date | 06.12.2026 |
+| Backup mirror | https://khanshaiymm.github.io/Personal-Website/ (GitHub Pages; not the submitted URL) |
+| Screenshots (deployed) | below |
 | Hosting limitations | InfinityFree free plan: no outgoing PHP mail, daily hit limits, possible "security check" page on first visit, `mod_headers` may be ignored, SSL setup can take up to ~1 hour |
+
+**Deployed screenshots (https://khanshaiymm.great-site.net, 06.12.2026):**
+
+![Deployed home page, Kazakh, desktop](screenshots/deployed-home-kk.jpg)
+
+![Deployed home page, Russian, mobile 360 px](screenshots/deployed-home-ru-mobile.jpg)
+
+![Deployed Education page, Kazakh](screenshots/deployed-education-kk.jpg)
+
+![Deployed 404 page for /does-not-exist/deep/page](screenshots/deployed-404-kk.jpg)
 
 **Local screenshots (Microsoft Edge, before deployment):**
 
