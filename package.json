@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-static",
+  "private": true,
+  "description": "Developer tooling only. The website itself is static HTML/CSS/JS with no build step; this file is not uploaded to the host.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "npx serve . -l 5173",
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
