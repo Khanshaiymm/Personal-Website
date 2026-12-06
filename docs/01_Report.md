@@ -84,6 +84,22 @@
 | 16 | Self-hosted fonts and Content-Security-Policy | Could | backlog |
 
 **Iteration 1 (Bolt.new):** generated the site from requirements and design (Bolt project memory: static HTML/CSS/vanilla JS, no build step, kk/ru/en, Inter font, minimal style inspired by karpathy.ai and mihaileric.com), filled real content, added the 3D gallery.
+
+**Bolt.new evidence (my Bolt project "Student Portfolio Website", free plan, 01.12.2026):**
+
+![Bolt.new: building the 3D gallery and lightbox; Bolt reported that the render files were missing instead of inventing them](screenshots/bolt/bolt-1.png)
+
+![Bolt.new: my prompt to fix the lightbox (close with ×, Esc and background click, focus return, 16:9 thumbnails); Bolt found the root cause `.lightbox { display: grid; }` overriding `hidden`](screenshots/bolt/bolt-2.png)
+
+![Bolt.new: version 7 saved (01.12, 22:38); then I attached village-closeup.webp because the image was broken on projects.html](screenshots/bolt/bolt-3.png)
+
+![Bolt.new: the exact file was saved and checked (1280×720, HTTP 200) — version 8 (01.12, 22:48)](screenshots/bolt/bolt-4.png)
+
+![Bolt.new: my prompt for the achievement cards, the portrait with "KK" fallback and the motto in three languages](screenshots/bolt/bolt-5.png)
+
+![Bolt.new: Bolt fixed a syntax error in the Kazakh block and added JUZ40 and the cards — version 9 (01.12, 22:56); after that the free plan's monthly token limit stopped the work](screenshots/bolt/bolt-6.png)
+
+In Bolt I worked in small prompts, one problem per prompt, and asked it to verify each change (file exists, HTTP 200, keys match in all three languages). When the free monthly token limit was reached on 1 December, I did not buy a subscription and continued the next iterations with Claude Code.
 **Iteration 2 (Claude Code, review + fixes):** agentic review against these requirements; fixes listed in T6/T7; 19 automated tests added.
 **Iteration 3 (Claude Code, content):** new 3D projects, hobbies and photos, awards, AI labs, certificates, skills; every addition in three languages, images converted to WebP, third-party names/signatures blurred.
 **Iteration 4 (Claude Code, design):** redesign in two steps based on two visual references I chose; then defects found in the browser were fixed (see 6.5).
@@ -242,7 +258,7 @@ No npm packages are used by the site (`package.json` has no dependencies).
 
 ## T4. Vibe-coded implementation
 
-- **Platform:** Bolt.new (free tier) generated the first version from my requirements (Bolt project memory in `.bolt/memory.md`); Claude Code continued in the same repository. Prompts and responses: `03_AI_Evidence.pdf`.
+- **Platform:** Bolt.new (free tier) generated the first version from my requirements (Bolt project memory in `.bolt/memory.md`); Claude Code continued in the same repository. Prompts and responses: `03_AI_Evidence.pdf`. Screenshots of my Bolt chat (versions 7–9, free token limit): section 1.5.
 - **Code:** semantic HTML5 (`header`, `nav`, `main`, `section`, `article`, `figure`, `dialog`, `footer`), one CSS file with custom properties, vanilla JS. Content separated in `js/i18n.js`.
 - **Repository:** `README.md` (run, test, deploy), `AGENTS.md` (scope, conventions, acceptance criteria for agents), `LICENSE`, `docs/` (report, diagrams, screenshots), `tests/`.
 - **Clean-up after generation:** removed 7 duplicate images (`* copy.webp` — byte-identical, unused), Bolt default `og:image`/Twitter tags pointing to bolt.new, hard-coded English labels, the unused avatar image and its inline `onerror` handler; fixed the misspelled name `Khanhsaiym`. No secrets or unnecessary packages found.
@@ -439,7 +455,7 @@ T04 failed on its first run (Russian text contains the award name «Апта ү�
 
 ### 8.3 Reflection
 
-In Bolt.new I started by describing the site I wanted (Bolt saved these requirements in its project memory): a static personal website in Kazakh, Russian and English, without a build step, so that the files could be uploaded to InfinityFree as they are. Bolt quickly produced a working skeleton with a shared header, a language switcher, a dictionary file and a 3D gallery. At first this looked almost finished, but when I started checking it carefully I saw how much was still wrong. The Russian version still had hobbies in Kazakh, achievements were half in English, section labels were in English in all three languages, my name was misspelt, and the page metadata still advertised bolt.new. Without JavaScript the pages were blank. The first output was a good start, not a result.
+In Bolt.new I started by describing the site I wanted (Bolt saved these requirements in its project memory): a static personal website in Kazakh, Russian and English, without a build step, so that the files could be uploaded to InfinityFree as they are. Bolt quickly produced a working skeleton with a shared header, a language switcher, a dictionary file and a 3D gallery. I improved it with short, specific prompts, for example to fix the lightbox and a missing render, until the free monthly tokens ran out on 1 December. At first this looked almost finished, but when I started checking it carefully I saw how much was still wrong. The Russian version still had hobbies in Kazakh, achievements were half in English, section labels were in English in all three languages, my name was misspelt, and the page metadata still advertised bolt.new. Without JavaScript the pages were blank. The first output was a good start, not a result.
 
 The biggest change from the first prompt to launch was the way I worked. In the second iteration I gave Claude Code the assignment PDF, the repository and the AGENTS.md file with my constraints, and asked it to review the site against my requirements. Some suggestions I accepted (translations, static titles, .htaccess, a separate validation module with unit tests). I corrected one: the test that forbids Kazakh letters in Russian text was too strict, because award names are proper names. I rejected the idea of rebuilding the site with a build step, because it broke my "upload as-is" constraint. When I asked the agent to take ideas from another student's website, it refused and explained the "Do not copy" rule. I agreed, and I am glad, because a similar site could fail both of us.
 

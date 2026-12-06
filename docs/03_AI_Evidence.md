@@ -8,7 +8,7 @@ Prompts below are copied **exactly** as I typed them (with my typos; I wrote in 
 
 | # | Stage | Tool / model | Date | Prompt summary | Output used | Problems found / my changes | Verified by |
 |---|---|---|---|---|---|---|---|
-| 0 | Planning + first version | Bolt.new | `[FILL: date]` | Static trilingual personal site, no build step, InfinityFree (see `.bolt/memory.md`) | Page skeleton, `i18n.js`, `main.js`, CSS, 3D gallery | Placeholder content, Bolt `og:image`, duplicate images, untranslated strings, misspelt name — fixed in Exchange 1 | Opened all pages |
+| 0 | Planning + first version | Bolt.new | until 01.12.2026 (versions 7–9 on 01.12.2026) | Static trilingual personal site, no build step, InfinityFree (see `.bolt/memory.md`) | Page skeleton, `i18n.js`, `main.js`, CSS, 3D gallery | Placeholder content, Bolt `og:image`, duplicate images, untranslated strings, misspelt name — fixed in Exchange 1 | Opened all pages |
 | 1 | Planning, review, testing | Claude Code, Claude Opus 5.5 | 05.12.2026 | Gave the agent the assignment PDF and my Bolt.new project; asked it to complete the assignment. | Gap analysis of the Bolt site against the brief; fixes (translations, static titles, .htaccess, 404 paths, duplicate images, validation module); 19 tests; first report draft. | see evaluation | tests + browser |
 | 2 | Implementation (content, privacy) | Claude Code, Claude Opus 5.5 | 05.12.2026 | Hobbies (cinema, concerts, Japanese culture, mountains, Harry Potter, reading) and Elbasy medals, with 9 photos. | New hobbies and achievement texts in kk/ru/en, 6-photo gallery with lightbox, photos converted to WebP. | see evaluation | tests + browser |
 | 3 | Implementation (AI labs) | Claude Code, Claude Opus 5.5 | 05.12.2026 | Add my AI course labs so that visitors see what I know. | Section "02 — AI" on the Projects page with 7 labs from CSCI1210, skills group "AI", subject CSCI1210 on Education page. | see evaluation | tests + browser |
@@ -29,6 +29,30 @@ Prompts below are copied **exactly** as I typed them (with my typos; I wrote in 
 ```
 
 **First usable output:** generated files `index.html`, `education.html`, `projects.html`, `about.html`, `contact.html`, `404.html`, `css/style.css`, `js/i18n.js`, `js/main.js`, `assets/img/3d/*`; Bolt project memory (`.bolt/memory.md`) records the requirements it worked from: personal portfolio for a KBTU student; kk/ru/en; static HTML/CSS/vanilla JS, no build step, files must work as-is in InfinityFree `htdocs`; no backend, login or analytics; accessible, mobile-first, hamburger below 768 px.
+
+### Bolt.new iterations (screenshots of my Bolt chat, 01.12.2026)
+
+The Bolt chat is in my Bolt account (project "Student Portfolio Website"). These screenshots show the later Bolt prompts and Bolt's answers.
+
+![Bolt builds the 3D gallery and lightbox and reports that the render files are missing instead of inventing them](screenshots/bolt/bolt-1.png)
+
+**My evaluation:** Bolt did not fake the missing images; I added the files myself in the next prompts.
+
+![My lightbox prompt and Bolt's root cause: `.lightbox { display: grid; }` overrides `hidden`](screenshots/bolt/bolt-2.png)
+
+![Version 7 (01.12, 22:38) and my prompt with the attached village-closeup.webp](screenshots/bolt/bolt-3.png)
+
+![Bolt saves the exact file and verifies it (1280×720, HTTP 200) — version 8 (01.12, 22:48)](screenshots/bolt/bolt-4.png)
+
+**My evaluation:** I asked Bolt to say clearly if it cannot save attachments instead of guessing; it verified the file byte-for-byte. I opened projects.html to confirm the image.
+
+![My prompt for achievement cards, the portrait with fallback and the motto in kk/ru/en](screenshots/bolt/bolt-5.png)
+
+![Bolt fixes a syntax error in the Kazakh block — version 9 (01.12, 22:56); then the free monthly token limit is reached](screenshots/bolt/bolt-6.png)
+
+**My evaluation:** Bolt worked well for small, clearly described tasks, but it introduced a syntax error in the translation file and stopped at the free token limit. I did not buy a subscription; the next iterations were done with Claude Code (Exchanges 1–10).
+
+---
 
 ## Exchange 1 — Planning, review, testing (Claude Code, 05.12.2026)
 
