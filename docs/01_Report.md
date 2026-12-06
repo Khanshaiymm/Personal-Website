@@ -105,13 +105,15 @@ In Bolt I worked in small prompts, one problem per prompt, and asked it to verif
 **Iteration 4 (Claude Code, design):** redesign in two steps based on two visual references I chose; then defects found in the browser were fixed (see 6.5).
 **Iteration 5:** documentation, UML, screenshots, release package, deployment.
 
-| Checkpoint | Date | What changed after supervision |
+There were no separate meetings with the supervisor, so I used the five checkpoints of the brief as self-review points.
+
+| Checkpoint | Date | What changed after the self-review |
 |---|---|---|
-| #01 Requirements | `[FILL]` | `[FILL]` |
-| #02 Design | `[FILL]` | `[FILL]` |
-| #03 Prototype | `[FILL]` | `[FILL]` |
-| #04 Quality | `[FILL]` | `[FILL]` |
-| #05 Launch | `[FILL]` | `[FILL]` |
+| #01 Requirements | 01.12.2026 / 05.12.2026 | Self-review: Bolt project memory held the first requirements; on 05.12 I checked them against the brief and wrote FR/NFR, user stories, acceptance criteria and the backlog. I decided what stays private (phone, address, grades, documents). |
+| #02 Design | 05.12.2026 | Self-review: sitemap, wireframes, 5 UML diagrams, architecture. I replaced Playfair Display (no Kazakh letters ә, қ, ң, ө) with Prata, Cormorant Garamond and IBM Plex Mono, and fixed the mobile order of the hero. |
+| #03 Prototype | 01.12.2026 / 05.12.2026 | Self-review of Bolt version 9 and the local version: fixed Russian/English leftovers, the misspelt name, empty titles without JavaScript, 404 paths and 7 duplicate images; listed the risks. |
+| #04 Quality | 05.12.2026 | Self-review: 19 automated tests, browser check of 6 pages × 3 languages × 3 widths, agentic review A1–A10. The browser check found 15 clipped headings and a hidden hero; all were fixed and re-checked. |
+| #05 Launch | 06.12.2026 | Self-review on the public URL: M01–M11. Found the upload in htdocs/htdocs (moved), a clipped 404 heading (fixed) and made the hero word smaller; final commit b17e758, tag v1.1. |
 
 ---
 
